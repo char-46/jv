@@ -1,0 +1,55 @@
+[package]
+name = "jv"
+version = "0.1.0"
+edition = "2024"
+description = "Java Version Switcher - A tool to switch between Java installations"
+
+[dependencies]
+# CLI
+clap = { version = "4.5.53", features = ["derive", "cargo"] }
+
+# Configuration
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.9.8"
+dirs = "6.0.0"
+
+# File system operations
+tokio = { version = "1.40", features = ["full"] }
+walkdir = "2.5"
+
+# Path and command utilities
+which = "8.0.0"
+shellexpand = "3.1"
+
+# Error handling
+anyhow = "1.0"
+
+# Windows-specific dependencies
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Threading",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Registry",
+    "Win32_UI_Shell",
+] }
+winreg = "0.55.0"
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# Version parsing
+semver = { version = "1.0", features = ["serde"] }
+
+# Regular expressions
+regex = "1.10"
+
+# Lazy static for global variables
+lazy_static = "1.5"
+
+# Unix support (for privilege checking on non-Windows platforms)
+[target.'cfg(unix)'.dependencies]
+nix = "0.30.1"
+
